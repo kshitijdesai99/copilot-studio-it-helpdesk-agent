@@ -1,44 +1,21 @@
-# Microsoft Copilot Studio — IT Helpdesk Assistant
+# IT helpdesk assistant
 
-A lightweight, low-code **Tier-1 IT Support Agent** built in **Microsoft Copilot Studio** to automate common workplace IT inquiries (password resets, VPN troubleshooting, email setup, and software access requests) with concise, step-by-step guidance.
+I built a Microsoft Copilot Studio agent to help employees reset passwords, troubleshoot virtual private network (VPN) connections, set up email and request software access.
 
----
+When I asked why my laptop couldn’t connect to the VPN, the agent first suggested opening a website with the VPN disconnected. That check helps distinguish an internet outage from a VPN issue. If the connection still failed after troubleshooting, the agent asked for the exact error message.
 
-## Proof of Build & Live Testing
+## Preview results
 
-### 1. Agent Configuration (Build View)
-Configured the primary agent with scoped system instructions, cost-optimized model routing (`Auto — optimized for cost`), and clean prompt guardrails.
+Two prompts were tested in Web Chat. Both replies included troubleshooting steps and a follow-up question.
 
-![Agent Build Configuration](screenshots/01-agent-build-config.png)
+| Request | Response time |
+| --- | ---: |
+| Password reset | 2.58 seconds |
+| VPN troubleshooting | 2.74 seconds |
 
-### 2. Live Preview & Activity Map Trace
-Verified end-to-end in Copilot Studio's **Web Chat** preview with the **Activity Map** confirming successful `Conversation start` topic execution and generative response completion.
+These timings cover two preview conversations. Ticket resolution, staff time saved and response times under load remain unmeasured.
 
-![Live Preview and Activity Map](screenshots/02-agent-live-preview.png)
-
----
-
-## Quantified Results & Impact
-
-### Verified Build & Test Metrics
-| Metric | Observed Result |
-|---|---|
-| **Core IT Support Workflows Covered** | 4 (Password resets, VPN troubleshooting, email setup, software access) |
-| **Live Response Latency** | ~2.6–2.7 seconds per query (`2.58s` password reset, `2.74s` VPN troubleshooting) |
-| **Test Prompt Accuracy** | 2 / 2 live test scenarios passed with structured step-by-step checklists + clarifying follow-up |
-| **Build-to-Validation Time** | < 15 minutes end-to-end using Copilot Studio's low-code canvas |
-| **Model Routing Strategy** | `Auto — optimized for cost` (balances latency and token cost automatically) |
-
-### Modeled Tier-1 Support Impact *(100-user organization benchmark)*
-| Impact Area | Estimated Effect |
-|---|---|
-| **First-Response Time** | Reduced from ~15–30 min (manual helpdesk queue) to **~3 seconds** (>99% reduction) |
-| **Tier-1 Ticket Deflection** | **~30–40%** of repetitive L1 tickets (password & VPN FAQs) resolved via self-service |
-| **IT Staff Time Saved** | **~10–15 hours / month** freed up for higher-priority infrastructure work |
-
----
-
-## Agent Specification
+## Configuration
 
 - **Platform:** Microsoft Copilot Studio
 - **Agent Name:** `IT Helpdesk Assistant`
@@ -48,11 +25,10 @@ Verified end-to-end in Copilot Studio's **Web Chat** preview with the **Activity
 - **System Instructions:**
   > You are a helpful, concise IT Helpdesk Assistant. Assist users with common IT questions including password resets, VPN connection issues, email setup, and software access requests. Always provide clear step-by-step instructions and ask clarifying questions when needed.
 
----
+![Agent instructions and model selection](screenshots/01-agent-build-config.png)
 
-## Key Learnings
+## Checking a response
 
-1. **Instruction-Driven Generative Orchestration:** Scoped system instructions in Copilot Studio reliably enforce response structure (numbered troubleshooting steps + clarifying follow-up questions) without needing rigid decision trees for every FAQ.
-2. **Activity Map Observability:** Used Copilot Studio's built-in **Activity Map** to inspect topic execution (`Conversation start`) and verify generative response generation, processing, and completion status in real time.
-3. **Cost-Aware Model Selection:** Leveraged `Auto — optimized for cost` routing to keep response latency under 3 seconds while minimizing compute overhead for straightforward Tier-1 Q&A.
-4. **Extensibility Path:** Designed cleanly so organizational knowledge bases (SharePoint / Work IQ), Power Automate ticket-creation flows, or Teams deployment can be added incrementally without rebuilding the core agent.
+Open Web Chat and describe a connection problem. Check whether the reply asks for enough detail to narrow down the cause. Use the Activity Map to follow the conversation from `Conversation start` through response generation.
+
+![Web Chat response and Activity Map](screenshots/02-agent-live-preview.png)
